@@ -1,0 +1,68 @@
+{
+  "id": "apick-land-price-lookup",
+  "bin": "land-price-lookup",
+  "title": "토지 특성·공시지가 조회",
+  "description": "주소로 지목·면적·용도지역·이용상황과 최근 공시지가를 한 표로 모아 토지 검토 자료를 만듭니다.",
+  "usage": "<파일.csv|값...>",
+  "input": {
+    "type": "csv",
+    "column": "주소",
+    "alias": [],
+    "normalize": "trim"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/land_info",
+      "params": {
+        "address": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "PNU",
+      "path": [
+        "PNU"
+      ]
+    },
+    {
+      "name": "지목",
+      "path": [
+        "토지특성.지목"
+      ]
+    },
+    {
+      "name": "면적(㎡)",
+      "path": [
+        "토지특성.면적"
+      ]
+    },
+    {
+      "name": "용도지역",
+      "path": [
+        "토지특성.용도지역_1"
+      ]
+    },
+    {
+      "name": "이용상황",
+      "path": [
+        "토지특성.토지이용상황"
+      ]
+    },
+    {
+      "name": "기준연도",
+      "path": [
+        "공시지가.0.기준연도"
+      ]
+    },
+    {
+      "name": "공시지가(원/㎡)",
+      "path": [
+        "공시지가.0.단위면적당가격"
+      ],
+      "fmt": "won"
+    }
+  ]
+}
